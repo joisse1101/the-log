@@ -89,3 +89,51 @@ Q2: Does this story own a failure path, such as local thoughts that cannot be re
 A2:",
 INIT-TL-0013,Thought Log,Gist Thoughts,Edit a gist thought,"As a connected user, I want an edit to a thought in my linked gist to be saved there, so that the log I keep on GitHub stays accurate",2,INIT-TL-0003;INIT-SAA-0003,"AC1: Given a thought in my linked gist, when I change its text or tags and save, then the gist is updated and the gist log shows the new text
 AC2: Given the save to the gist fails, when I save, then my change is kept in the box and I see an error","Split from Edit a thought, which keeps editing with the original timestamp and the time of the last edit.",,
+INIT-TL-0014,Thought Log,Log Browsing,Show a thought's text as Markdown,"As a user, I want the Markdown in my thoughts shown formatted in the log, so that headings, lists and code are easy to read",5,INIT-TL-0001,"AC1: Given a thought with Markdown headers, bold, italic, struck text, links, inline code, quotes, bullet, numbered or task lists, code blocks, tables or dividers, when it shows in the log, then each is shown formatted instead of as Markdown symbols
+AC2: Given a thought whose first line is a header 1, when it shows in the log, then that line is shown as the thought's title above its text
+AC3: Given a thought whose text holds HTML or a script, when it shows in the log, then it is shown as text and nothing in it runs
+AC4: Given a thought with a Markdown image, when it shows in the log, then its alt text is shown and no image is requested
+AC5: Given a line of code wider than the log, when the thought shows, then the line wraps and nothing scrolls sideways
+AC6: Given Markdown that is not well formed, such as a code block that is never closed, when the thought shows in the log, then all of its text still shows
+AC7: Given a link in a thought, when I click it, then a dialog shows the link's address and asks whether to go to it
+AC8: Given the link dialog, when I confirm, then the link opens in a new tab
+AC9: Given the link dialog, when I cancel, then the link does not open and I stay on the log
+AC10: Given a link whose address does not start with http:, https: or mailto:, when the thought shows in the log, then it is shown as plain text and cannot be clicked","Records the Markdown reference design of The Log Pages. Built with Thought Capture except the title of AC2 (wiki/thoughts/design.md, section Markdown). The edit dialog keeps a plain text box.
+Clicking a link opens a dialog that shows the link's address and asks whether to go there. The link opens in a new tab only when the user confirms.
+Changes existing spec: modified wiki/thoughts/design.md - a link opens only after the user confirms it in a dialog that shows its address, instead of opening in a new tab at once",,
+INIT-TL-0015,Thought Log,Thought Capture,Grow the text box as I type,"As a user, I want the text box to grow with what I write, so that I can see my whole thought while I write it",3,INIT-TL-0001,"AC1: Given I type more lines than the text box shows, when a line is added, then the box grows taller and the log moves down
+AC2: Given the text box is as tall as the screen, when I type more lines, then the box stops growing and scrolls inside itself
+AC3: Given a line longer than the text box is wide, when I type it, then it wraps and neither the box nor the page scrolls sideways
+AC4: Given I am on a phone, when the text box and the Save button together fill the screen, then the box stops growing and the Save button stays in view
+AC5: Given I save a thought, when the save finishes, then the text box goes back to its starting height",Records the Typing interaction design of The Log Pages. Built with Thought Capture (wiki/thoughts/design.md).,,
+INIT-TL-0016,Thought Log,Log Browsing,Fold the text box while I read the log,"As a user, I want the text box to fold away while I scroll the log, so that I have room to read and can still start writing at any time",3,INIT-TL-0001,"AC1: Given the text box is open, when I scroll the log away from its top, then the box folds into a one-line ""Drag down to write a log"" button and keeps its text
+AC2: Given the text box is folded, when I press that button, scroll up at the top of the log or drag down at the top of the log, then the box opens and the thought I was reading stays in view
+AC3: Given the text box is open, when I scroll the page outside the log, then the box does not fold
+AC4: Given I save a thought, when the save finishes, then the log scrolls to its top to show the new thought and the text box empties and folds","Records the Browse and write design of The Log Pages, apart from loading more thoughts, which View thoughts as a log and Filter thoughts by tag cover. Built with Thought Capture (wiki/thoughts/design.md).",,
+INIT-TL-0017,Thought Log,Log Browsing,Read a long thought in full,"As a user, I want long thoughts cut short in the log with a way to open them, so that I can skim the log and still read any thought in full",2,INIT-TL-0001,"AC1: Given a thought taller than seven lines, when it shows in the log, then it is cut at seven lines with a ""Show more"" button
+AC2: Given a cut thought, when I press ""Show more"", then the whole thought shows and the button reads ""Show less""
+AC3: Given an opened thought, when I press ""Show less"", then it is cut at seven lines again
+AC4: Given a thought of seven lines or fewer, when it shows in the log, then it has no button",Records the long-thought rule of the Typing interaction design of The Log Pages. Built with Thought Capture (wiki/thoughts/design.md).,,
+INIT-TL-0018,Thought Log,Log Browsing,Search thoughts by date and time,"As a user, I want to search my thoughts by the day or the time I wrote them, so that I can find what I wrote at a moment I remember",5,INIT-TL-0008,"AC1: Given a search of /on and a day, when I search, then only thoughts written that day show, newest first
+AC2: Given the same day written as dd/mm/yy, dd/mm/yyyy, dd-mm-yy, dd-mm-yyyy, dd MMM yy or dd MMM yyyy, when I search with /on, then each finds the same thoughts
+AC3: Given /on today or /on yesterday, when I search, then only thoughts written on that day show
+AC4: Given a day and month with no year, when I search with /on, then thoughts written on that day in any year show
+AC5: Given /at and a time with no minutes such as 9am, when I search, then thoughts written from 09:00 to 09:59 show
+AC6: Given /at and a time with no am or pm, when I search, then the time is read as 24-hour time
+AC7: Given /on and /at in one search, when I search, then only thoughts that match both show
+AC8: Given a date or time that cannot be read, when I search, then no thoughts show and I am told what was not understood and which forms to try
+AC9: Given a date or time, when no thought was written, when I search, then I see a nothing-found message
+AC10: Given more than 50 thoughts match a date or time, when I search, then the first 50 show and I can load the next 50","Records steps 5 to 9 of the Search interaction design of The Log Pages. The search field, plain words and #tag belong to Search thoughts by text. Not built yet.",,
+INIT-TL-0019,Thought Log,Log Browsing,See every tag when the tag row is full,"As a user, I want the tags that do not fit in the tag row gathered behind a +N chip, so that I can filter by any tag without the row taking over the page",3,INIT-TL-0007,"AC1: Given thoughts with several tags, when the tag row shows, then the tags are ordered by how many thoughts use them, most first, each with its count
+AC2: Given more tags than fit on one line, when the tag row shows, then it stays on one line and the tags left over are counted in a ""+N"" chip
+AC3: Given every tag fits on one line, when the tag row shows, then there is no ""+N"" chip
+AC4: Given the ""+N"" chip, when I press it, then a list opens with the remaining tags in the same order with their counts, and the log does not change
+AC5: Given the list of remaining tags, when I pick a tag, then the list closes, the log is filtered by that tag and the ""+N"" chip shows as selected
+AC6: Given a narrower screen, when the tag row shows, then fewer tags show before the ""+N"" chip
+AC7: Given two or more tags with the same count, when the tag row shows, then they are ordered alphabetically, A to Z
+AC8: Given no thought has a tag, when the log shows, then the tag row is hidden","Records the Tag filter interaction design of The Log Pages. Not built yet.
+Tags with the same count are ordered alphabetically, A to Z.
+When no thought has a tag, the tag row is hidden.",,
+INIT-TL-0020,Thought Log,Thought Capture,See that a thought was saved,"As a user, I want a short confirmation when a thought is saved, so that I know it was kept",1,INIT-TL-0001,"AC1: Given I save a new thought or an edit, when the save succeeds, then a ""Saved"" message shows at the top of the screen for 3 seconds
+AC2: Given I save a thought, when the save fails, then no ""Saved"" message shows","Records the ""Saved"" message of the Home with entries design of The Log Pages. Not built yet (wiki/thoughts/design.md lists it as not built).
+The Saved message also shows after an edit is saved.",,

@@ -16,7 +16,7 @@ How the home page lays out the text box and the log, and how a thought's text is
 - The hint button is 44px tall for touch size, a deliberate difference from the 36px of the artboard.
 - A paragraph or quote stops at 65 characters a line (`max-width: 65ch`, as on the artboards), the most that reads comfortably. The page is a column just wide enough for a card whose text fills that line (`--column-max` in `src/AppShell.css`); a wider screen centres the column, with the header, the box and the timeline in it, instead of stretching the cards past their text.
 - On a laptop each card has a dot and a line on its left (the first dot is pink). On a phone the rail is hidden and the cards are tighter.
-- Not built yet, they belong to other slices: the tag filter chips, search, paging and the 100-entry cap, card titles, and the "Saved" toast.
+- Not built yet, they belong to other slices: the tag filter chips, search, paging (50 thoughts at a time), card titles, the "Saved" toast and the link confirmation dialog.
 
 ## The text box and the page
 
@@ -62,7 +62,8 @@ Every duration and the easing are custom properties at the top of `src/AppShell.
 - A name is at most 30 characters, counted without the `#`; a longer one fails with "Tag “name” is too long (30 characters at most)." and nothing is stored.
 - The edit dialog shows the tags back as `#tag one, #tag two` on a last line after an empty line. A tag-less text whose own last line (after an empty line) is an all-`#` list gets an extra empty last line, so saving unchanged never changes text or tags.
 - Raw HTML is never read as HTML: it shows as the characters typed. The text is turned into React elements from the parsed tokens, never into an HTML string.
-- Only http:, https: and mailto: links become links, and they open in a new tab with `rel="noopener noreferrer"`. Any other link stays plain text. Bare web addresses are not linked.
+- Only http:, https: and mailto: links become links. Any other link stays plain text. Bare web addresses are not linked.
+- Clicking a link opens a dialog that shows the link's address and asks whether to go there. Only when the user confirms does the link open, in a new tab with `rel="noopener noreferrer"`; Cancel leaves the user on the log. This replaces opening the link at once, so a link typed by mistake or copied from somewhere else never opens unseen (story "Show a thought's text as Markdown"). Not built yet: today a link opens in a new tab at once.
 - A markdown image shows its alt text. No image is requested, so showing a thought makes no network request.
 - The edit dialog keeps a plain text box, and the delete dialog shows the plain text, cut to seven lines.
 
