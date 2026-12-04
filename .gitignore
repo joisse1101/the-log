@@ -8,11 +8,12 @@ dist/
 # Python caches
 __pycache__/
 
-# Planner data: keep the backlog, stories, lexicon and slices; ignore the rest
+# Planner data: keep the backlog, stories, lexicon, design index and slices; ignore the rest
 .plans/*
 !.plans/*/
 .plans/*/*
 !.plans/*/backlog.json
 !.plans/*/user-stories.csv
 !.plans/*/lexicon.csv
+!.plans/*/design-index.csv
 !.plans/*/slices/
